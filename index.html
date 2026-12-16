@@ -151,14 +151,16 @@
     padding:8px 4px;cursor:pointer;
     transition:background .15s,color .15s,border-color .15s
   }
-  /* 탭 5개 — 좁은 폰에서도 한 줄에 들어가게 */
+  /* 탭 6개 — 좁은 폰에서도 한 줄에 들어가게 (넘치면 가로 스크롤) */
+  nav.tabs{overflow-x:auto;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
   @media (max-width:430px){
     nav.tabs{gap:4px}
-    nav.tabs button{font-size:14.5px;padding:8px 2px;letter-spacing:-.01em}
+    nav.tabs button{font-size:14px;padding:8px 1px;letter-spacing:-.02em}
   }
   @media (max-width:360px){
     nav.tabs{gap:3px;padding:8px 0 6px}
-    nav.tabs button{font-size:13.5px;padding:8px 1px}
+    nav.tabs button{font-size:13px;padding:8px 1px;letter-spacing:-.02em}
   }
   nav.tabs button[aria-selected="true"]{
     color:#fff;background:var(--accent);border-color:var(--accent)
@@ -689,6 +691,74 @@
   footer.end b{color:var(--ink);font-weight:700}
   .footacts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
 
+  /* ── 메모 (가족 의견·사진) ── */
+  .memohead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+  .memocount{font-size:14px;font-weight:800;color:var(--muted)}
+  .memocount b{color:var(--ink)}
+  .memohead .btn{flex:0 0 auto;min-height:46px}
+  .memolist{display:flex;flex-direction:column;gap:12px}
+  .memocard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px 12px;box-shadow:var(--shadow)
+  }
+  .memo-top{display:flex;align-items:flex-start;gap:8px}
+  .memo-who{flex:1 1 auto;min-width:0}
+  .memo-name{
+    display:inline-block;font-size:13px;font-weight:800;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:2px 9px;line-height:1.6;
+    max-width:100%;overflow-wrap:anywhere
+  }
+  .memo-when{display:block;margin-top:3px;font-size:12px;color:var(--muted);line-height:1.4}
+  .memo-acts{display:flex;flex:0 0 auto;gap:2px;margin:-6px -6px 0 0}
+  .memo-acts .editbtn{width:44px;height:44px}
+  .memo-title{font-size:16.5px;font-weight:800;line-height:1.45;margin:8px 0 0;overflow-wrap:anywhere}
+  .memo-body{margin:5px 0 0;font-size:15.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .memo-title + .memo-body{margin-top:4px}
+  .memo-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+  .memo-photos.one{grid-template-columns:minmax(0,1fr)}
+  .memo-photos.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memo-ph{
+    position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:10px;
+    background:var(--paper2);overflow:hidden;cursor:zoom-in;aspect-ratio:1/1
+  }
+  .memo-photos.one .memo-ph{aspect-ratio:4/3}
+  .memo-ph img{width:100%;height:100%;object-fit:cover}
+  .memo-empty{
+    margin:8px 0 12px;padding:26px 16px;border:1.5px dashed var(--line);border-radius:16px;
+    text-align:center;color:var(--muted);font-size:14.5px;line-height:1.65;background:var(--card)
+  }
+  .memo-empty b{display:block;color:var(--ink);font-size:16px;font-weight:800;margin-bottom:3px}
+  .memo-empty .btn{margin-top:12px}
+  .memofoot{margin:16px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+  /* 메모 작성·수정 폼 */
+  .field input.filehid{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none;overflow:hidden}
+  .pickbtn{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;
+    border:1.5px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);
+    font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;padding:8px 10px
+  }
+  .pickbtn:active{border-color:var(--accent);color:var(--accent)}
+  .pickbtn:disabled{opacity:.6}
+  .photoPrev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 0}
+  .photoPrev:empty{display:none}
+  .photoPrev .pv{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+  .photoPrev .pv img{width:100%;height:100%;object-fit:cover}
+  .photoPrev .pv button{
+    position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:999px;border:0;
+    background:rgba(20,14,8,.74);color:#fff;font:inherit;font-size:18px;font-weight:800;
+    line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0
+  }
+  .photohint{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+  .memo-full{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:0 0 8px}
+  .memo-fullcap{margin:0;font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+  .memo-fullthumbs{display:flex;gap:6px;margin:8px 0 0;overflow-x:auto;padding-bottom:2px}
+  .memo-fullthumbs button{
+    flex:0 0 auto;width:58px;height:58px;padding:0;border-radius:9px;overflow:hidden;
+    border:2px solid var(--line);background:var(--paper2);cursor:pointer
+  }
+  .memo-fullthumbs button[aria-pressed="true"]{border-color:var(--accent)}
+  .memo-fullthumbs img{width:100%;height:100%;object-fit:cover}
+
   /* ── sheet ── */
   .scrim{
     position:fixed;inset:0;z-index:55;background:rgba(20,14,8,.5);
@@ -782,6 +852,7 @@
     <button id="tab-food" role="tab" aria-selected="false" aria-controls="panel-food">식당</button>
     <button id="tab-check" role="tab" aria-selected="false" aria-controls="panel-check">준비물</button>
     <button id="tab-exp" role="tab" aria-selected="false" aria-controls="panel-exp">경비</button>
+    <button id="tab-memo" role="tab" aria-selected="false" aria-controls="panel-memo">메모</button>
   </nav>
 
   <!-- ══════════ 일정 ══════════ -->
@@ -911,6 +982,22 @@
       <button class="btn quiet small" type="button" id="expReset">경비만 처음으로 돌리기</button>
     </div>
     <p class="chkfoot">예약번호·카드번호 같은 개인 정보는 넣지 마세요. 가족이 보기 전용 링크로 열면 이 화면의 금액도 함께 보입니다.</p>
+  </section>
+
+  <!-- ══════════ 메모 ══════════ -->
+  <section id="panel-memo" role="tabpanel" aria-labelledby="tab-memo" hidden>
+    <p class="tabnote">가족 모두가 아이디어·사고 싶은 것·먹고 싶은 것을 자유롭게 남기는 곳이에요. 사진은 올릴 때 자동으로 줄여서 저장되고, 새 메모는 가족 폰에 바로 보입니다.</p>
+    <div class="memohead">
+      <span class="memocount" id="memoCount">메모 <b>0</b>개</span>
+      <button class="btn small" type="button" id="memoAdd">＋ 메모 남기기</button>
+    </div>
+    <div class="memolist" id="memoList"></div>
+    <div class="memo-empty" id="memoEmpty">
+      <b>아직 메모가 없어요</b>
+      여행 아이디어, 사고 싶은 것, 꼭 먹고 싶은 메뉴를 편하게 적어 주세요.<br>사진도 최대 4장까지 붙일 수 있어요.
+      <button class="btn small" type="button" id="memoAddEmpty">＋ 메모 남기기</button>
+    </div>
+    <p class="memofoot">메모는 가족 모두가 함께 보고 고칠 수 있어요. 예약번호·카드번호 같은 개인 정보는 쓰지 마세요.</p>
   </section>
 
   <footer class="end">
@@ -1565,12 +1652,21 @@
   function syncFetch(url, opt){
     opt = opt || {};
     opt.cache = "no-store";
-    if(opt.method && opt.method !== "GET") opt.keepalive = true;
+    if(opt.method && opt.method !== "GET"){
+      /* keepalive 요청 본문은 64KB까지 — 사진이 든 메모 저장처럼 큰 본문은 일반 요청으로 보낸다 */
+      var blen = 0;
+      if(opt.body != null){
+        var bs = typeof opt.body === "string" ? opt.body : "";
+        try{ blen = new TextEncoder().encode(bs).length; }catch(e){ blen = bs.length; }
+      }
+      if(blen <= 60000) opt.keepalive = true;
+    }
     var timer = null;
     if(typeof AbortController !== "undefined"){
       var ctl = new AbortController();
       opt.signal = ctl.signal;
-      timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 15000);
+      var tmo = (opt.body && opt.body.length > 200000) ? 60000 : 15000;   /* 사진이 든 메모 저장은 넉넉히 */
+      timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, tmo);
     }
     return fetch(url, opt).then(function(r){
       if(timer) clearTimeout(timer);
@@ -1742,6 +1838,7 @@
         JPY_KRW = expFx() / 100;
         renderPlan();
         renderChecklist();
+        renderMemos();
         renderFxNote();
         if(foodReady) renderFood();
         renderExp();
@@ -1970,7 +2067,8 @@
     {btn:$("tab-map"),  panel:$("panel-map")},
     {btn:$("tab-food"), panel:$("panel-food")},
     {btn:$("tab-check"),panel:$("panel-check")},
-    {btn:$("tab-exp"),  panel:$("panel-exp")}
+    {btn:$("tab-exp"),  panel:$("panel-exp")},
+    {btn:$("tab-memo"), panel:$("panel-memo")}
   ];
   var mapReady = false, foodReady = false;
 
@@ -1984,6 +2082,7 @@
     if(id === "tab-map" && !mapReady){ mapReady = true; initMap(); }
     if(id === "tab-food" && !foodReady){ foodReady = true; renderFood(); }
     if(id === "tab-exp") renderExp();   /* 식당 1순위가 바뀌었을 수 있어 열 때마다 다시 그린다 */
+    if(id === "tab-memo") renderMemos();
     if(scroll !== false) window.scrollTo(0, 0);
   }
   tabs.forEach(function(t){
@@ -3905,6 +4004,348 @@
   $("packAdd").addEventListener("click", function(){ openPackEditor(null); });
 
   /* ══════════════════════════════════════════════════════════
+     메모 — 가족 의견·사진 (memo:<id>)
+     · memo:<id> = {name,title,body,photos:[dataURL…],at,ed}
+     · lsSet/lsDel 로만 읽고 써서 가족 공용 저장소에 그대로 동기화된다.
+     · 사진은 올릴 때 <canvas>로 긴 변 900px·JPEG 품질 0.72로 줄여 저장한다.
+     ══════════════════════════════════════════════════════════ */
+  var MEMO_PREFIX = "memo:";
+  var MEMO_NAME_KEY = "tokyo_trip_2027_memo_name";   /* 이 기기에만 기억 — 마지막으로 적은 이름 */
+  var MEMO_MAX_PHOTOS = 4;
+  var MEMO_EDIT = { id:null, photos:[] };
+
+  function memoNameGet(){ try{ return localStorage.getItem(MEMO_NAME_KEY) || ""; }catch(e){ return ""; } }
+  function memoNameSave(n){ try{ if(n) localStorage.setItem(MEMO_NAME_KEY, n); }catch(e){} }
+
+  function trashSvg(){
+    return '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 5.8h11.6M8 5.6V4.1h4v1.5M5.7 5.8l.7 9.3a1.3 1.3 0 001.3 1.2h4.6a1.3 1.3 0 001.3-1.2l.7-9.3M8.5 8.6v4.6M11.5 8.6v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  function memoFromObj(id, o){
+    if(!o || typeof o !== "object") return null;
+    var photos = [];
+    if(Array.isArray(o.photos)){
+      o.photos.forEach(function(p){ if(typeof p === "string" && p) photos.push(p); });
+    }
+    return {
+      id:id,
+      name:String(o.name == null ? "" : o.name),
+      title:String(o.title == null ? "" : o.title),
+      body:String(o.body == null ? "" : o.body),
+      photos:photos,
+      at:Number(o.at) || 0,
+      ed:Number(o.ed) || 0
+    };
+  }
+  function memoList(){
+    var out = [];
+    lsKeys().forEach(function(k){
+      if(k.indexOf(MEMO_PREFIX) !== 0) return;
+      if(k.length <= MEMO_PREFIX.length) return;
+      var m = memoFromObj(k.slice(MEMO_PREFIX.length), lsJSON(k));
+      if(m) out.push(m);
+    });
+    out.sort(function(a, b){
+      if(b.at !== a.at) return b.at - a.at;
+      return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0);
+    });
+    return out;
+  }
+  function memoById(id){
+    if(!id) return null;
+    return memoFromObj(id, lsJSON(MEMO_PREFIX + id));
+  }
+  function memoWhen(ms){
+    if(!ms) return "";
+    try{
+      return new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul", month:"long", day:"numeric", weekday:"short", hour:"2-digit", minute:"2-digit", hour12:false}).format(new Date(ms));
+    }catch(e){
+      var d = new Date(ms);
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + d.getHours() + ":" + d.getMinutes();
+    }
+  }
+  function memoLabel(m){
+    var t = String(m.title || m.body || "메모").replace(/\s+/g, " ");
+    return t.length > 24 ? t.slice(0, 24) + "…" : t;
+  }
+
+  /* 사진 자동 압축 — 긴 변 최대 900px, JPEG quality 0.72.
+     저장소(localStorage·RTDB)를 아끼려 사진 한 장이 너무 크면 조금 더 줄인다. */
+  function memoCompress(file){
+    return new Promise(function(resolve, reject){
+      if(!file || !/^image\//i.test(file.type || "")){ reject(new Error("image")); return; }
+      var url = "";
+      try{ url = URL.createObjectURL(file); }catch(e){ reject(e); return; }
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if(!w || !h) throw new Error("empty image");
+          var scale = Math.min(1, 900 / Math.max(w, h));
+          var out = "";
+          for(var pass = 0; pass < 6; pass++){
+            var cw = Math.max(1, Math.round(w * scale));
+            var ch = Math.max(1, Math.round(h * scale));
+            var cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            var cx = cv.getContext("2d");
+            if(!cx) throw new Error("canvas");
+            cx.fillStyle = "#ffffff";                 /* 투명 PNG는 흰 배경으로 */
+            cx.fillRect(0, 0, cw, ch);
+            cx.drawImage(img, 0, 0, cw, ch);
+            out = cv.toDataURL("image/jpeg", 0.72);
+            if(out.length <= 220000) break;
+            scale *= 0.85;
+            if(scale < 0.2) break;
+          }
+          try{ URL.revokeObjectURL(url); }catch(e){}
+          resolve(out);
+        }catch(err){
+          try{ URL.revokeObjectURL(url); }catch(e){}
+          reject(err);
+        }
+      };
+      img.onerror = function(){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        reject(new Error("decode"));
+      };
+      img.src = url;
+    });
+  }
+
+  function memoPhotosHTML(m){
+    if(!m.photos.length) return "";
+    var n = m.photos.length;
+    var cls = n === 1 ? " one" : (n === 2 ? " two" : "");
+    var h = '<div class="memo-photos' + cls + '">';
+    m.photos.forEach(function(src, i){
+      h += '<button class="memo-ph" type="button" data-memoph="' + esc(m.id) + '" data-memophi="' + i + '" aria-label="첨부 사진 ' + (i + 1) + ' 크게 보기">'
+        + '<img src="' + src + '" alt="메모 첨부 사진 ' + (i + 1) + '" loading="lazy"></button>';
+    });
+    return h + '</div>';
+  }
+
+  function memoCardHTML(m){
+    var h = '<article class="memocard" data-memoid="' + esc(m.id) + '">'
+      + '<div class="memo-top"><div class="memo-who">'
+      + '<span class="memo-name">' + esc(m.name || "이름 없음") + '</span>'
+      + '<span class="memo-when">' + esc(memoWhen(m.at)) + (m.ed ? ' · 수정됨' : '') + '</span>'
+      + '</div><div class="memo-acts">'
+      + '<button class="editbtn" type="button" data-memoedit="' + esc(m.id) + '" aria-label="' + esc(memoLabel(m)) + ' 수정">' + pencilSvg() + '</button>'
+      + '<button class="editbtn" type="button" data-memodel="' + esc(m.id) + '" aria-label="' + esc(memoLabel(m)) + ' 삭제">' + trashSvg() + '</button>'
+      + '</div></div>';
+    if(m.title) h += '<h3 class="memo-title long">' + esc(m.title) + '</h3>';
+    if(m.body) h += '<p class="memo-body long">' + esc(m.body) + '</p>';
+    h += memoPhotosHTML(m);
+    return h + '</article>';
+  }
+
+  function renderMemos(){
+    var list = $("memoList");
+    if(!list) return;
+    var items = memoList();
+    list.innerHTML = items.map(memoCardHTML).join("");
+    list.hidden = items.length === 0;
+    if($("memoEmpty")) $("memoEmpty").hidden = items.length > 0;
+    if($("memoCount")) $("memoCount").innerHTML = "메모 <b>" + items.length + "</b>개";
+  }
+
+  /* 사진 크게 보기 — 기존 바텀시트를 라이트박스처럼 쓴다 */
+  function openMemoPhoto(id, idx){
+    var m = memoById(id);
+    if(!m || !m.photos.length) return;
+    idx = Number(idx) || 0;
+    if(idx < 0) idx = 0;
+    if(idx >= m.photos.length) idx = m.photos.length - 1;
+    var cap = (m.name || "이름 없음") + (m.title ? " · " + m.title : "");
+    var h = '<img class="memo-full" id="memoFullImg" src="' + m.photos[idx] + '" alt="' + esc(cap) + ' 첨부 사진 ' + (idx + 1) + '">'
+      + '<p class="memo-fullcap">' + esc(cap) + ' · 사진 ' + (idx + 1) + ' / ' + m.photos.length + '</p>';
+    if(m.photos.length > 1){
+      h += '<div class="memo-fullthumbs" role="group" aria-label="첨부 사진 고르기">';
+      m.photos.forEach(function(src, i){
+        h += '<button type="button" data-fullidx="' + i + '" aria-pressed="' + (i === idx ? "true" : "false") + '" aria-label="사진 ' + (i + 1) + ' 보기">'
+          + '<img src="' + src + '" alt=""></button>';
+      });
+      h += '</div>';
+    }
+    openSheet({
+      title: "사진 크게 보기",
+      sub: memoWhen(m.at) + (m.ed ? " · 수정됨" : ""),
+      body: h,
+      actions: [{label:"닫기", kind:"quiet", fn:closeSheet}],
+      after: function(){
+        var box = $("sheetBody");
+        if(!box) return;
+        box.onclick = function(e){
+          var b = e.target && e.target.closest ? e.target.closest("button[data-fullidx]") : null;
+          if(!b) return;
+          openMemoPhoto(id, Number(b.getAttribute("data-fullidx")) || 0);
+        };
+      }
+    });
+  }
+
+  function memoPhotoPrevRender(){
+    var box = $("memoPhotoPrev");
+    if(!box) return;
+    var h = "";
+    MEMO_EDIT.photos.forEach(function(src, i){
+      h += '<div class="pv"><img src="' + src + '" alt="첨부 사진 ' + (i + 1) + ' 미리보기">'
+        + '<button type="button" data-photodel="' + i + '" aria-label="첨부 사진 ' + (i + 1) + ' 빼기">×</button></div>';
+    });
+    box.innerHTML = h;
+    var n = MEMO_EDIT.photos.length;
+    if($("memoPhotoHint")){
+      $("memoPhotoHint").textContent = n
+        ? "첨부 " + n + " / " + MEMO_MAX_PHOTOS + "장 · 사진은 긴 변 900px·JPEG로 자동으로 줄여 저장돼요."
+        : "사진은 최대 " + MEMO_MAX_PHOTOS + "장 · 올리면 긴 변 900px·JPEG로 자동으로 줄여 저장돼요.";
+    }
+    if($("memoPickBtn")){
+      $("memoPickBtn").hidden = n >= MEMO_MAX_PHOTOS;
+      $("memoPickBtn").disabled = false;
+      $("memoPickBtn").textContent = n ? "＋ 사진 더 고르기" : "＋ 사진 고르기";
+    }
+    if($("f-memophoto")) $("f-memophoto").disabled = n >= MEMO_MAX_PHOTOS;
+  }
+
+  function memoAddFiles(fileList){
+    var ed = MEMO_EDIT;                                  /* 압축하는 동안 시트가 바뀌면 이 결과는 버린다 */
+    var files = [];
+    for(var i = 0; i < fileList.length; i++) files.push(fileList[i]);
+    if(!files.length) return;
+    var room = MEMO_MAX_PHOTOS - ed.photos.length;
+    var skipped = files.length > room ? files.length - room : 0;
+    if(files.length > room) files = files.slice(0, room);
+    if(!files.length){ toast("사진은 최대 " + MEMO_MAX_PHOTOS + "장까지 붙일 수 있어요"); return; }
+    var btn = $("memoPickBtn");
+    if(btn){ btn.disabled = true; btn.textContent = "사진 줄이는 중…"; }
+    var failed = 0;
+    var chain = Promise.resolve();
+    files.forEach(function(f){
+      chain = chain.then(function(){
+        return memoCompress(f).then(function(dataUrl){
+          if(MEMO_EDIT === ed && ed.photos.length < MEMO_MAX_PHOTOS) ed.photos.push(dataUrl);
+        }, function(){ failed++; });
+      });
+    });
+    chain.then(function(){
+      if(MEMO_EDIT !== ed || !$("memoPhotoPrev")) return;
+      memoPhotoPrevRender();
+      var inp = $("f-memophoto");
+      if(inp) inp.value = "";                            /* 같은 사진을 다시 골라도 되게 */
+      if(failed) toast(failed + "장은 열 수 없어서 빼고 첨부했어요. JPG·PNG 사진을 골라 주세요.");
+      else if(skipped) toast("사진은 최대 " + MEMO_MAX_PHOTOS + "장까지라 " + skipped + "장은 뺐어요");
+    });
+  }
+
+  function openMemoEditor(id){
+    var isNew = !id;
+    var m = isNew ? null : memoById(id);
+    if(!isNew && !m) return;
+    MEMO_EDIT = { id: isNew ? null : id, photos: m ? m.photos.slice() : [] };
+    var body = fieldHTML("f-memoname", "작성자 이름 (선택)", isNew ? memoNameGet() : m.name, "예: 아빠 · 엄마 · 서아")
+      + fieldHTML("f-memotitle", "제목 (선택)", m ? m.title : "", "예: 2일차 저녁 여기 가고 싶어요")
+      + fieldHTML("f-memobody", "내용", m ? m.body : "", "자유롭게 적어 주세요. 사고 싶은 것, 먹고 싶은 메뉴, 추천 장소…", "textarea")
+      + '<div class="field"><label for="f-memophoto">사진 첨부 (최대 ' + MEMO_MAX_PHOTOS + '장)</label>'
+      + '<input class="filehid" id="f-memophoto" type="file" accept="image/*" multiple>'
+      + '<button class="pickbtn" type="button" id="memoPickBtn">＋ 사진 고르기</button>'
+      + '<div class="photoPrev" id="memoPhotoPrev"></div>'
+      + '<p class="photohint" id="memoPhotoHint"></p></div>';
+    var acts = [{label:isNew ? "메모 올리기" : "저장", kind:"primary", fn:function(){ saveMemo(id); }}];
+    if(!isNew) acts.push({label:"이 메모 지우기", kind:"danger", fn:function(){ askDeleteMemo(m); }});
+    acts.push({label:"취소", kind:"quiet", fn:closeSheet});
+    openSheet({
+      title: isNew ? "메모 남기기" : "메모 수정",
+      sub: isNew ? "가족 모두의 화면에 바로 보여요 · 사진은 최대 " + MEMO_MAX_PHOTOS + "장" : "마지막으로 입력한 이름은 이 기기에 기억돼요",
+      body: body,
+      actions: acts,
+      after: function(){
+        memoPhotoPrevRender();
+        var inp = $("f-memophoto");
+        if(inp) inp.addEventListener("change", function(){ memoAddFiles(inp.files); });
+        var pick = $("memoPickBtn");
+        if(pick) pick.addEventListener("click", function(){ var i2 = $("f-memophoto"); if(i2) i2.click(); });
+        var box = $("memoPhotoPrev");
+        if(box) box.addEventListener("click", function(e){
+          var b = e.target && e.target.closest ? e.target.closest("button[data-photodel]") : null;
+          if(!b) return;
+          var idx = Number(b.getAttribute("data-photodel"));
+          if(isNaN(idx)) return;
+          MEMO_EDIT.photos.splice(idx, 1);
+          memoPhotoPrevRender();
+        });
+      }
+    });
+  }
+
+  function saveMemo(id){
+    var name = val("f-memoname"), title = val("f-memotitle"), body = val("f-memobody");
+    if(!title && !body){
+      sheetErr("제목이나 내용 중 하나는 적어 주세요.");
+      return;
+    }
+    var now = new Date().getTime();
+    var prev = id ? memoById(id) : null;
+    if(name) memoNameSave(name);
+    var obj = {
+      name:name,
+      title:title,
+      body:body,
+      photos:MEMO_EDIT.photos.slice(),
+      at:(prev && prev.at) ? prev.at : now,
+      ed:prev ? now : 0
+    };
+    var mid = id || ("m" + now.toString(36) + Math.random().toString(36).slice(2, 6));
+    lsSet(MEMO_PREFIX + mid, JSON.stringify(obj));
+    closeSheet();
+    renderMemos();
+    toast(id ? "메모를 저장했어요" : "메모를 남겼어요");
+  }
+
+  function askDeleteMemo(m){
+    openSheet({
+      title:"이 메모를 지울까요?",
+      sub:(m.name || "이름 없음") + " · " + memoWhen(m.at),
+      body:'<div class="confirmbox"><b>' + esc(memoLabel(m)) + '</b> 메모를 지웁니다.'
+        + (m.photos.length ? '<br>첨부 사진 ' + m.photos.length + '장도 함께 지워져요.' : '')
+        + '<br>지운 뒤 화면 아래 <b>되돌리기</b>를 누르면 되살아나요. 가족 모두의 화면에서 지워집니다.</div>',
+      actions:[
+        {label:"지우기", kind:"danger", fn:function(){ doDeleteMemo(m); }},
+        {label:"취소", kind:"quiet", fn:function(){ openMemoEditor(m.id); }}
+      ]
+    });
+  }
+  function doDeleteMemo(m){
+    var raw = lsGet(MEMO_PREFIX + m.id);
+    closeSheet();
+    lsDel(MEMO_PREFIX + m.id);
+    renderMemos();
+    toast("메모를 지웠어요", "되돌리기", function(){
+      if(raw) lsSet(MEMO_PREFIX + m.id, raw);
+      renderMemos();
+      toast("되살렸어요");
+    });
+  }
+
+  function onMemoListClick(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var edit = t.closest("button[data-memoedit]");
+    if(edit){ openMemoEditor(edit.getAttribute("data-memoedit")); return; }
+    var del = t.closest("button[data-memodel]");
+    if(del){
+      var dm = memoById(del.getAttribute("data-memodel"));
+      if(dm) askDeleteMemo(dm);
+      return;
+    }
+    var ph = t.closest("button[data-memoph]");
+    if(ph){ openMemoPhoto(ph.getAttribute("data-memoph"), Number(ph.getAttribute("data-memophi")) || 0); return; }
+  }
+  if($("memoList")) $("memoList").addEventListener("click", onMemoListClick);
+  if($("memoAdd")) $("memoAdd").addEventListener("click", function(){ openMemoEditor(null); });
+  if($("memoAddEmpty")) $("memoAddEmpty").addEventListener("click", function(){ openMemoEditor(null); });
+
+  /* ══════════════════════════════════════════════════════════
      시작
      ══════════════════════════════════════════════════════════ */
   function setCountdown(){
@@ -3938,7 +4379,7 @@
   }
   /* 전부 — 이 페이지 몫 값(일정·식당·준비물 체크와 편집·경비)을 모두 지운다. */
   function doResetEverything(){
-    var allKeys = lsKeys();
+    var allKeys = lsKeys().filter(function(k){ return k.indexOf("memo:") !== 0; });
     allKeys.forEach(rawDel);
     syncDeleteKeys(allKeys);
     CUSTOM = {};
@@ -3955,7 +4396,7 @@
     openSheet({
       title:"처음 일정으로 되돌리기",
       sub:"가족 공용 저장된 편집 내용",
-      body:'<div class="confirmbox"><b>일정·식당만 되돌리기</b> — 시간·장소·메모 수정, 추가하거나 지운 일정, 바꾼 1순위 식당과 추가한 식당이 처음 상태로 돌아갑니다. 준비물 체크와 경비는 그대로 남습니다.<br><br><b>전부 처음으로 되돌리기</b> — 위 내용에 준비물 체크·추가하거나 고친 준비물·경비 항목·환율까지 모두 지웁니다. 가장 최신 일정표 그대로 다시 시작하고 싶을 때 쓰세요.<br><br>둘 다 <b>가족 모두의 화면에</b> 적용돼요. 한 사람이 되돌리면 다른 가족이 보는 내용도 함께 처음 상태로 돌아갑니다.</div>',
+      body:'<div class="confirmbox"><b>일정·식당만 되돌리기</b> — 시간·장소·메모 수정, 추가하거나 지운 일정, 바꾼 1순위 식당과 추가한 식당이 처음 상태로 돌아갑니다. 준비물 체크와 경비는 그대로 남습니다.<br><br><b>전부 처음으로 되돌리기</b> — 위 내용에 준비물 체크·추가하거나 고친 준비물·경비 항목·환율까지 모두 지웁니다. 메모는 그대로 남습니다. 가장 최신 일정표 그대로 다시 시작하고 싶을 때 쓰세요.<br><br>둘 다 <b>가족 모두의 화면에</b> 적용돼요. 한 사람이 되돌리면 다른 가족이 보는 내용도 함께 처음 상태로 돌아갑니다.</div>',
       actions:[
         {label:"일정·식당만 되돌리기", kind:"primary", fn:doResetPlan},
         {label:"전부 처음으로 되돌리기", kind:"danger", fn:doResetEverything},
@@ -3972,6 +4413,7 @@
     setCountdown();
     renderPlan();
     renderChecklist();
+    renderMemos();
     renderFxNote();
     try{
       var last = sessionStorage.getItem(LSTAB);
