@@ -1,6 +1,6 @@
 # 2027 도쿄·하코네 가족여행
 
-가족 공용 여행 페이지 — https://hobbyking14.github.io/tokyo-trip-2027/
+가족 공용 여행 페이지 — https://hobbyking14.github.io/tokyo-trip2027/
 
 - 다섯 탭: 일정 · 지도 · 식당 · 준비물 · 경비
 - 일정·식당·준비물 체크·경비·환율을 고치면 가족 공용 저장소(Firebase Realtime Database `/state`)에 저장되어 가족 모두의 화면에 실시간으로 반영됩니다.
